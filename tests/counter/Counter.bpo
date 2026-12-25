@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="n" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="INITIALISATION/inv1/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTALLHYPo"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0∈0 ‥ 3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#INITIALISATION"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poSequent#INITIALISATION\/inv1\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTo" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="n'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPo" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTIDENTo" org.eventb.core.poStamp="0"/>
+<org.eventb.core.poSequent name="inc/inv1/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTALLHYPp"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="n+1∈0 ‥ 3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#inc"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poSequent#inc\/inv1\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTp" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="n'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPp" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTIDENTp" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="n&lt;3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#inc|org.eventb.core.guard#grd1"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poSequent name="reset/inv1/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTALLHYPq"/>
+<org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="0∈0 ‥ 3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#reset"/>
+<org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+<org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poSequent#reset\/inv1\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+<org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD0"/>
+</org.eventb.core.poSequent>
+<org.eventb.core.poPredicateSet name="EVTIDENTq" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poIdentifier name="n'" org.eventb.core.type="ℤ"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="EVTALLHYPq" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#EVTIDENTq" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="n=3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#reset|org.eventb.core.guard#grd1"/>
+</org.eventb.core.poPredicateSet>
+<org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/counter/Counter.bpo|org.eventb.core.poFile#Counter|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+<org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="n∈0 ‥ 3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1"/>
+</org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

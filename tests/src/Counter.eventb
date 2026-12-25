@@ -1,0 +1,25 @@
+MACHINE Counter
+VARIABLES
+    n
+INVARIANTS
+    @inv1 n ∈ 0‥3
+EVENTS
+    EVENT INITIALISATION
+    THEN
+        @act1 n ≔ 0
+    END
+
+    EVENT inc
+    WHERE
+        @grd1 n < 3
+    THEN
+        @act1 n ≔ n + 1
+    END
+
+    EVENT reset
+    WHERE
+        @grd1 n = 3
+    THEN
+        @act1 n ≔ 0
+    END
+END

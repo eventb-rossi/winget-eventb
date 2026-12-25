@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.scMachineFile org.eventb.core.accurate="true" org.eventb.core.configuration="org.eventb.core.fwd">
+<org.eventb.core.scInvariant name="'" org.eventb.core.label="inv1" org.eventb.core.predicate="n∈0 ‥ 3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.invariant#inv1" org.eventb.core.theorem="false"/>
+<org.eventb.core.scVariable name="n" org.eventb.core.abstract="false" org.eventb.core.concrete="true" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.variable#n" org.eventb.core.type="ℤ"/>
+<org.eventb.core.scEvent name="o" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#INITIALISATION">
+<org.eventb.core.scAction name="'" org.eventb.core.assignment="n ≔ 0" org.eventb.core.label="act1" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#INITIALISATION|org.eventb.core.action#act1"/>
+</org.eventb.core.scEvent>
+<org.eventb.core.scEvent name="p" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="inc" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#inc">
+<org.eventb.core.scGuard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="n&lt;3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#inc|org.eventb.core.guard#grd1" org.eventb.core.theorem="false"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="n ≔ n+1" org.eventb.core.label="act1" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#inc|org.eventb.core.action#act1"/>
+</org.eventb.core.scEvent>
+<org.eventb.core.scEvent name="q" org.eventb.core.accurate="true" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="reset" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#reset">
+<org.eventb.core.scGuard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="n=3" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#reset|org.eventb.core.guard#grd1" org.eventb.core.theorem="false"/>
+<org.eventb.core.scAction name="(" org.eventb.core.assignment="n ≔ 0" org.eventb.core.label="act1" org.eventb.core.source="/counter/Counter.bum|org.eventb.core.machineFile#Counter|org.eventb.core.event#reset|org.eventb.core.action#act1"/>
+</org.eventb.core.scEvent>
+</org.eventb.core.scMachineFile>

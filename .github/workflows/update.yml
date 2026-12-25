@@ -1,0 +1,94 @@
+name: Update
+
+# Add the manifests for a new upstream release and push them to main, one
+# commit per package. CI then installs the new version on Windows and, when
+# that passes, opens the pull request against microsoft/winget-pkgs.
+#
+# It pushes with VERSION_BUMP_TOKEN (a PAT) rather than the default
+# GITHUB_TOKEN on purpose: a push made with GITHUB_TOKEN does not start other
+# workflows, so the bump would land on main without ci.yml ever testing it.
+#
+# Requires a repository secret VERSION_BUMP_TOKEN: a PAT with contents write
+# access to this repository.
+on:
+  schedule:
+    - cron: '41 */6 * * *'   # safety net
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: Tool to update
+        type: choice
+        default: all
+        options: [all, rossi, eventb-checker, eventb-animate, rodin]
+      tag:
+        description: Release tag (default - the latest stable release)
+        type: string
+  # An eventb-rossi tool just released (dispatched by eventb-rossi/release-automation).
+  repository_dispatch:
+    types: [upstream-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update manifests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.VERSION_BUMP_TOKEN }}
+
+      - name: Update manifests
+        env:
+          GH_TOKEN: ${{ secrets.VERSION_BUMP_TOKEN }}
+          TOOL: ${{ github.event.client_payload.tool || inputs.tool || 'all' }}
+          TAG: ${{ github.event.client_payload.version || inputs.tag }}
+        run: |
+          case "$TOOL" in
+            all) TAG= ;;
+            rossi | eventb-checker | eventb-animate | rodin) ;;
+            *) echo "$TOOL is not packaged here."; exit 0 ;;
+          esac
+
+          # A release is announced as soon as it exists, which can be before
+          # its Windows archives are attached (exit status 3): wait for them.
+          for attempt in $(seq 1 30); do
+            status=0
+            scripts/update.sh "$TOOL" ${TAG:+"$TAG"} || status=$?
+            [ "$status" -eq 3 ] || break
+            # The scheduled run comes back in six hours anyway.
+            [ "$TOOL" != all ] || break
+            echo "Attempt $attempt/30: Windows assets are not there yet, waiting..."
+            sleep 60
+          done
+          if [ "$status" -eq 3 ] && [ "$TOOL" = all ]; then
+            echo "::warning::A release has no Windows assets yet; the next run picks it up."
+            status=0
+          fi
+          exit "$status"
+
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          committed=
+          for package in manifests/r/Rossi/*/; do
+            git add "$package"
+            git diff --cached --quiet && continue
+            id="Rossi.$(basename "$package")"
+            version=$(git diff --cached --name-only | sed -n 's|.*/\([^/]*\)/[^/]*$|\1|p' | sort -V | tail -n 1)
+            git commit --quiet -m "$id: Update to version $version"
+            echo "$id: committed $version"
+            committed=yes
+          done
+          if [ -n "$committed" ]; then
+            git push
+          else
+            echo "Nothing to push."
+          fi
